@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Institut Albert Kahn — Archives Virtuelles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=EB+Garamond:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e0b;
+    --bg2: #17160f;
+    --bg3: #1e1c13;
+    --gold: #c9a84c;
+    --gold-dim: #8a6e2f;
+    --cream: #e8e0cc;
+    --cream-dim: #9a9282;
+    --border: rgba(201,168,76,0.18);
+    --border-strong: rgba(201,168,76,0.4);
+    --red-accent: #8b3a2a;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ─── NOISE TEXTURE ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+  body > * { position: relative; z-index: 1; }
+
+  /* ─── HEADER ─── */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 0 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    position: sticky; top: 0;
+    background: rgba(15,14,11,0.95);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 1rem;
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    transform: rotate(45deg);
+  }
+  .logo-mark span { transform: rotate(-45deg); display: block; }
+  .logo-text { line-height: 1.1; }
+  .logo-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px; font-weight: 500;
+    color: var(--cream);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .logo-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  nav { display: flex; gap: 2rem; align-items: center; }
+  nav a {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--gold); }
+  .nav-cta {
+    border: 1px solid var(--border-strong);
+    padding: 6px 16px;
+    color: var(--gold) !important;
+  }
+  .nav-cta:hover { background: rgba(201,168,76,0.08) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding: 7rem 2.5rem 5rem;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '';
+    display: block; height: 1px; width: 60px;
+    background: var(--gold-dim);
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--cream);
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+  }
+  h1 em { font-style: italic; color: var(--gold); }
+  .hero-desc {
+    font-size: 18px;
+    color: var(--cream-dim);
+    max-width: 580px;
+    margin: 0 auto 3rem;
+    font-style: italic;
+  }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 3rem;
+    border-top: 1px solid var(--border);
+    padding-top: 2.5rem;
+    margin-top: 3rem;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* ─── SEARCH ─── */
+  .search-section {
+    max-width: 760px;
+    margin: 0 auto 4rem;
+    padding: 0 2.5rem;
+  }
+  .search-wrap {
+    position: relative;
+    border: 1px solid var(--border-strong);
+    background: var(--bg2);
+    display: flex; align-items: center;
+  }
+  .search-icon {
+    padding: 0 1.2rem;
+    color: var(--gold-dim);
+    font-size: 14px;
+    font-family: 'Space Mono', monospace;
+  }
+  #search-input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--cream);
+    font-family: 'EB Garamond', serif;
+    font-size: 17px;
+    padding: 1rem 0;
+    caret-color: var(--gold);
+  }
+  #search-input::placeholder { color: var(--cream-dim); font-style: italic; }
+  .search-count {
+    padding: 0 1.2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--gold-dim);
+  }
+
+  /* ─── FILTERS ─── */
+  .filters {
+    max-width: 1200px;
+    margin: 0 auto 3rem;
+    padding: 0 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .filter-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--cream-dim);
+    text-transform: uppercase;
+    margin-right: 4px;
+  }
+  .filter-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--cream-dim);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--border-strong); color: var(--cream); }
+  .filter-btn.active {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* ─── ARCHIVE GRID ─── */
+  .archive-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2.5rem 6rem;
+  }
+  .section-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+  }
+  .section-line {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--cream-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .archive-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5px;
+  }
+  .doc-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 1.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .doc-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--gold);
+    transition: height 0.25s ease;
+  }
+  .doc-card:hover { background: var(--bg3); border-color: var(--border-strong); }
+  .doc-card:hover::before { height: 100%; }
+
+  .doc-type {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .doc-type::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 1px;
+    background: var(--gold-dim);
+  }
+  .doc-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--cream);
+    line-height: 1.3;
+    margin-bottom: 0.6rem;
+  }
+  .doc-author {
+    font-style: italic;
+    font-size: 15px;
+    color: var(--cream-dim);
+    margin-bottom: 1rem;
+  }
+  .doc-desc {
+    font-size: 14.5px;
+    color: var(--cream-dim);
+    line-height: 1.5;
+    flex: 1;
+    margin-bottom: 1.4rem;
+  }
+  .doc-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    margin-top: auto;
+  }
+  .doc-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 1px solid var(--border);
+    color: var(--cream-dim);
+  }
+  .doc-action {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 6px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .doc-action::after { content: '→'; }
+  .doc-card.hidden { display: none; }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.88);
+    z-index: 1000;
+    align-items: center; justify-content: center;
+    padding: 2rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--bg2);
+    border: 1px solid var(--border-strong);
+    width: 100%; max-width: 860px;
+    max-height: 90vh;
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .modal-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; justify-content: space-between;
+  }
+  .modal-close {
+    background: none; border: none; cursor: pointer;
+    color: var(--cream-dim);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    padding: 4px 8px;
+    transition: color 0.15s;
+    white-space: nowrap;
+    margin-left: 1rem;
+  }
+  .modal-close:hover { color: var(--gold); }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 500;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+  .modal-meta {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--cream-dim);
+    margin-top: 4px;
+  }
+  .modal-body { flex: 1; overflow: hidden; }
+  .modal-pdf {
+    width: 100%; height: 65vh;
+    border: none;
+    background: #fff;
+  }
+  .modal-no-pdf {
+    padding: 3rem;
+    text-align: center;
+    color: var(--cream-dim);
+    font-style: italic;
+  }
+  .modal-no-pdf strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--cream);
+    font-style: normal;
+    margin-bottom: 0.5rem;
+  }
+  .modal-footer {
+    padding: 1rem 2rem;
+    border-top: 1px solid var(--border);
+    display: flex; gap: 1rem; align-items: center;
+  }
+  .btn-primary {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: rgba(201,168,76,0.12); }
+  .btn-secondary {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--cream-dim);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--border-strong); color: var(--cream); }
+
+  /* ─── ABOUT ─── */
+  .about-section {
+    border-top: 1px solid var(--border);
+    padding: 5rem 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5rem;
+  }
+  .about-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .about-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--cream);
+  }
+  .about-body p {
+    color: var(--cream-dim);
+    margin-bottom: 1.2rem;
+    font-size: 16px;
+  }
+  .about-body p:last-child { margin-bottom: 0; }
+  .about-quote {
+    border-left: 2px solid var(--gold);
+    padding-left: 1.5rem;
+    margin: 2rem 0;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--cream);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: none;
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--cream-dim);
+    letter-spacing: 0.1em;
+  }
+  .footer-copy {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--cream-dim);
+    opacity: 0.5;
+    letter-spacing: 0.1em;
+  }
+  .footer-note {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--gold-dim);
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── UPLOAD ADMIN ─── */
+  .admin-bar {
+    display: none;
+    background: rgba(139,58,42,0.15);
+    border: 1px solid rgba(139,58,42,0.4);
+    padding: 0.8rem 2.5rem;
+    align-items: center; gap: 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: #d4826a;
+    letter-spacing: 0.1em;
+  }
+  .admin-bar.show { display: flex; }
+  .admin-btn {
+    background: none;
+    border: 1px solid rgba(139,58,42,0.5);
+    color: #d4826a;
+    padding: 4px 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.15s;
+  }
+  .admin-btn:hover { background: rgba(139,58,42,0.2); }
+  #admin-toggle {
+    display: none;
+    position: fixed;
+    bottom: 1.5rem; right: 1.5rem;
+    z-index: 500;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    header { padding: 0 1.2rem; }
+    nav { display: none; }
+    .hero { padding: 4rem 1.2rem 3rem; }
+    .hero-stats { gap: 1.5rem; }
+    .search-section, .filters, .archive-section { padding-left: 1.2rem; padding-right: 1.2rem; }
+    .about-section { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.2rem; }
+    .archive-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.8rem; text-align: center; padding: 1.5rem 1.2rem; }
+  }
+
+  /* ─── FADE IN ANIMATION ─── */
+  .doc-card {
+    animation: fadeUp 0.4s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">
+    <div class="logo-mark"><span>IAK</span></div>
+    <div class="logo-text">
+      <div class="logo-name">Institut Albert Kahn</div>
+      <div class="logo-sub">Archives Virtuelles · Est. 2025</div>
+    </div>
+  </a>
+  <nav>
+    <a href="#archives">Archives</a>
+    <a href="#about">À propos</a>
+    <a href="mailto:admin@exemple.com" class="nav-cta">Contact</a>
+  </nav>
+</header>
+
+<!-- ADMIN BAR (hidden by default, toggle with secret shortcut) -->
+<div class="admin-bar" id="admin-bar">
+  <span>▲ MODE ADMINISTRATEUR</span>
+  <input type="file" id="pdf-upload" accept=".pdf" style="display:none">
+  <button class="admin-btn" onclick="document.getElementById('pdf-upload').click()">+ Ajouter un document</button>
+  <button class="admin-btn" onclick="exportDocs()">Exporter JSON</button>
+  <button class="admin-btn" onclick="toggleAdmin()">Fermer</button>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Archives Virtuelles</div>
+  <h1>Préserver la<br><em>mémoire documentaire</em><br>du monde</h1>
+  <p class="hero-desc">
+    Une bibliothèque numérique libre dédiée aux sources primaires, aux discours politiques 
+    et aux textes fondateurs du domaine public.
+  </p>
+  <div class="hero-stats">
+    <div><span class="stat-num" id="doc-count">0</span><span class="stat-label">Documents</span></div>
+    <div><span class="stat-num">2</span><span class="stat-label">Catégories</span></div>
+    <div><span class="stat-num">∞</span><span class="stat-label">Accès libre</span></div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<div class="search-section">
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input type="text" id="search-input" placeholder="Rechercher un document, un auteur, une période…">
+    <span class="search-count" id="search-count"></span>
+  </div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters" id="archives">
+  <span class="filter-label">Filtrer par :</span>
+  <button class="filter-btn active" data-filter="all">Tous</button>
+  <button class="filter-btn" data-filter="source-primaire">Sources primaires</button>
+  <button class="filter-btn" data-filter="article">Articles académiques</button>
+  <button class="filter-btn" data-filter="horthy">Horthy</button>
+  <button class="filter-btn" data-filter="orban">Orbán</button>
+  <button class="filter-btn" data-filter="populisme">Populisme</button>
+  <button class="filter-btn" data-filter="constitutionnel">Droit constitutionnel</button>
+</div>
+
+<!-- ARCHIVE GRID -->
+<section class="archive-section">
+  <div class="section-header">
+    <span class="section-title">Collection</span>
+    <span class="section-line" id="results-count">Chargement…</span>
+  </div>
+  <div class="archive-grid" id="archive-grid"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div>
+    <div class="about-label">À propos</div>
+    <h2 class="about-heading">Une archive<br>pour la liberté<br>intellectuelle</h2>
+  </div>
+  <div class="about-body">
+    <blockquote class="about-quote">
+      « La mémoire est la gardienne de la raison. » — Albert Kahn (1860–1940)
+    </blockquote>
+    <p>
+      L'Institut Albert Kahn est un projet archivistique indépendant voué à la préservation 
+      et à la diffusion libre de documents tombés dans le domaine public. Notre mission est 
+      de rendre accessible à tous les chercheurs, étudiants et citoyens un patrimoine 
+      documentaire d'intérêt historique et politique.
+    </p>
+    <p>
+      Tous les documents hébergés sur cette plateforme sont soit dans le domaine public, 
+      soit distribués sous licence Creative Commons. Aucun document protégé par le droit 
+      d'auteur n'est reproduit sans autorisation expresse.
+    </p>
+    <p>
+      Ce projet est administré par un chercheur indépendant spécialisé en histoire politique 
+      et en science politique. Les thèmes prioritaires incluent l'illibéralisme, le populisme 
+      conservateur, l'histoire hongroise et le constitutionnalisme comparé.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">Institut Albert Kahn · Archives Virtuelles</span>
+  <span class="footer-note">Domaine public · Accès libre · Aucune publicité</span>
+  <span class="footer-copy">© 2025 — Licence CC0</span>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="modal-title">—</div>
+        <div class="modal-meta" id="modal-meta">—</div>
+      </div>
+      <button class="modal-close" onclick="closeModalDirect()">[ FERMER ]</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-no-pdf" id="modal-placeholder">
+        <strong id="modal-title-2">—</strong>
+        <p id="modal-desc-2">—</p>
+        <p style="margin-top:1.5rem;font-size:13px;">Ajoutez le fichier PDF dans votre dépôt GitHub et mettez à jour le chemin dans le fichier <code>index.html</code>.</p>
+      </div>
+      <iframe class="modal-pdf" id="modal-iframe" src="" style="display:none"></iframe>
+    </div>
+    <div class="modal-footer">
+      <a id="modal-download" href="#" class="btn-primary" download>Télécharger le PDF</a>
+      <button class="btn-secondary" onclick="closeModalDirect()">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── DOCUMENT DATABASE ───
+// Pour ajouter un document : copiez un objet et modifiez les champs.
+// "pdf" : chemin relatif vers le fichier dans votre dépôt GitHub, ex: "docs/discours-1930.pdf"
+//          Laissez "" si vous n'avez pas encore le fichier.
+const DOCUMENTS = [
+  {
+    id: 1,
+    type: "source-primaire",
+    typeLabel: "Source primaire",
+    title: "Discours du trône — Miklós Horthy (1920)",
+    author: "Miklós Horthy",
+    year: "1920",
+    desc: "Discours inaugural de Miklós Horthy au Parlement hongrois, exposant les fondements idéologiques du régime autoritaire conservateur d'après-guerre.",
+    tags: ["horthy", "hongrie", "1920"],
+    pdf: ""
+  },
+  {
+    id: 2,
+    type: "source-primaire",
+    typeLabel: "Source primaire",
+    title: "Programme de coopération nationale — Viktor Orbán (2010)",
+    author: "Viktor Orbán / Gouvernement de Hongrie",
+    year: "2010",
+    desc: "Document fondateur du programme politique du Fidesz après la victoire électorale de 2010, établissant le cadre idéologique de la « démocratie illibérale ».",
+    tags: ["orban", "hongrie", "populisme", "2010"],
+    pdf: ""
+  },
+  {
+    id: 3,
+    type: "article",
+    typeLabel: "Article académique",
+    title: "Disabling the Constitution",
+    author: "Bánkuti, Halmai & Scheppele",
+    year: "2012",
+    desc: "Analyse du démantèlement systématique des garanties constitutionnelles hongroises sous le gouvernement Orbán entre 2010 et 2012. Journal of Democracy, vol. 23.",
+    tags: ["orban", "constitutionnel", "populisme"],
+    pdf: ""
+  },
+  {
+    id: 4,
+    type: "article",
+    typeLabel: "Article académique",
+    title: "The Rise and Fall of Constitutionalism in Hungary",
+    author: "Gábor Halmai",
+    year: "2014",
+    desc: "Étude comparative des transformations constitutionnelles hongroises depuis 1989, avec une attention particulière aux mécanismes de concentration du pouvoir. European Constitutional Law Review.",
+    tags: ["orban", "constitutionnel", "hongrie"],
+    pdf: ""
+  },
+  {
+    id: 5,
+    type: "source-primaire",
+    typeLabel: "Source primaire",
+    title: "Discours à l'état de la nation — Viktor Orbán (2011)",
+    author: "Viktor Orbán",
+    year: "2011",
+    desc: "Allocution annuelle de Viktor Orbán devant le Parlement hongrois, première après l'adoption de la nouvelle constitution, définissant la vision d'une Hongrie souveraine face à l'ordre libéral.",
+    tags: ["orban", "populisme", "hongrie"],
+    pdf: ""
+  },
+  {
+    id: 6,
+    type: "article",
+    typeLabel: "Article académique",
+    title: "The Opportunism of Populists and the Defense of Constitutional Liberalism",
+    author: "Kim Lane Scheppele",
+    year: "2019",
+    desc: "Étude des mécanismes juridiques par lesquels les gouvernements populistes transforment les constitutions libérales de l'intérieur. German Law Journal, vol. 20.",
+    tags: ["constitutionnel", "populisme", "orban"],
+    pdf: ""
+  },
+  {
+    id: 7,
+    type: "article",
+    typeLabel: "Article académique",
+    title: "Authoritarian Politics and the Great Depression in Central Europe",
+    author: "Patrick Trainor",
+    year: "2014",
+    desc: "Analyse des conditions économiques ayant favorisé la montée des régimes autoritaires en Europe centrale durant les années 1929–1935. European History Quarterly, vol. 44.",
+    tags: ["horthy", "populisme", "hongrie"],
+    pdf: ""
+  },
+  {
+    id: 8,
+    type: "source-primaire",
+    typeLabel: "Source primaire",
+    title: "Mémoires de Miklós Horthy",
+    author: "Miklós Horthy",
+    year: "1957",
+    desc: "Mémoires du régent Horthy, publiées à titre posthume. Source primaire essentielle pour comprendre la justification idéologique du régime autoritaire hongrois de l'entre-deux-guerres.",
+    tags: ["horthy", "hongrie", "source-primaire"],
+    pdf: ""
+  },
+  {
+    id: 9,
+    type: "article",
+    typeLabel: "Article académique",
+    title: "How Democracies Die — Résumé analytique",
+    author: "Levitsky & Ziblatt",
+    year: "2018",
+    desc: "Analyse des mécanismes par lesquels des démocraties formellement intactes basculent vers l'autoritarisme, avec des études de cas incluant la Hongrie contemporaine.",
+    tags: ["populisme", "constitutionnel", "orban"],
+    pdf: ""
+  }
+];
+
+// ─── STATE ───
+let activeFilter = 'all';
+let searchQuery = '';
+
+// ─── RENDER ───
+function renderDocs() {
+  const grid = document.getElementById('archive-grid');
+  const q = searchQuery.toLowerCase();
+  const filtered = DOCUMENTS.filter(doc => {
+    const matchFilter = activeFilter === 'all' || doc.tags.includes(activeFilter) || doc.type === activeFilter;
+    const matchSearch = !q || 
+      doc.title.toLowerCase().includes(q) ||
+      doc.author.toLowerCase().includes(q) ||
+      doc.desc.toLowerCase().includes(q) ||
+      doc.year.includes(q);
+    return matchFilter && matchSearch;
+  });
+
+  document.getElementById('results-count').textContent = `${filtered.length} document${filtered.length !== 1 ? 's' : ''}`;
+  document.getElementById('doc-count').textContent = DOCUMENTS.length;
+  if (searchQuery) {
+    document.getElementById('search-count').textContent = `${filtered.length} résultat${filtered.length !== 1 ? 's' : ''}`;
+  } else {
+    document.getElementById('search-count').textContent = '';
+  }
+
+  grid.innerHTML = filtered.map((doc, i) => `
+    <div class="doc-card" style="animation-delay:${i * 0.05}s" onclick="openModal(${doc.id})">
+      <div class="doc-type">${doc.typeLabel} · ${doc.year}</div>
+      <div class="doc-title">${doc.title}</div>
+      <div class="doc-author">${doc.author}</div>
+      <div class="doc-desc">${doc.desc}</div>
+      <div class="doc-footer">
+        <div class="doc-tags">${doc.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+        <span class="doc-action">Consulter</span>
+      </div>
+    </div>
+  `).join('');
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div style="padding:3rem;color:var(--cream-dim);font-style:italic;grid-column:1/-1;">Aucun document trouvé pour cette recherche.</div>`;
+  }
+}
+
+// ─── FILTERS ───
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    renderDocs();
+  });
+});
+
+// ─── SEARCH ───
+document.getElementById('search-input').addEventListener('input', e => {
+  searchQuery = e.target.value;
+  renderDocs();
+});
+
+// ─── MODAL ───
+function openModal(id) {
+  const doc = DOCUMENTS.find(d => d.id === id);
+  if (!doc) return;
+  document.getElementById('modal-title').textContent = doc.title;
+  document.getElementById('modal-title-2').textContent = doc.title;
+  document.getElementById('modal-meta').textContent = `${doc.author} · ${doc.year} · ${doc.typeLabel}`;
+  document.getElementById('modal-desc-2').textContent = doc.desc;
+  const iframe = document.getElementById('modal-iframe');
+  const placeholder = document.getElementById('modal-placeholder');
+  const downloadBtn = document.getElementById('modal-download');
+  if (doc.pdf) {
+    iframe.src = doc.pdf;
+    iframe.style.display = 'block';
+    placeholder.style.display = 'none';
+    downloadBtn.href = doc.pdf;
+    downloadBtn.style.display = 'inline-block';
+  } else {
+    iframe.src = '';
+    iframe.style.display = 'none';
+    placeholder.style.display = 'block';
+    downloadBtn.style.display = 'none';
+  }
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modal').classList.remove('open');
+  document.getElementById('modal-iframe').src = '';
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
+// ─── ADMIN (Ctrl+Shift+A) ───
+function toggleAdmin() {
+  document.getElementById('admin-bar').classList.toggle('show');
+}
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey && e.shiftKey && e.key === 'A') toggleAdmin();
+});
+
+function exportDocs() {
+  const blob = new Blob([JSON.stringify(DOCUMENTS, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'iak-documents.json';
+  a.click();
+}
+
+// ─── INIT ───
+renderDocs();
+</script>
+</body>
+</html>
